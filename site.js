@@ -2,13 +2,14 @@
    The Google Doc that feeds this site.
    Paste the document's ID (the long part of its URL between /d/ and
    /edit). The doc must be shared as "Anyone with the link: Viewer".
-   While this is empty, or if Google is unreachable, the site shows
-   content.md instead. See README.md.
+   If Google is unreachable, visitors see the last version their
+   browser has kept.
 ------------------------------------------------------------------- */
 const DOC_ID = "1WaAfOdk5O3eYqcTIoEIGlm5x-lEBlD8Y";
 
 const SECTIONS = ["events", "publications", "lectures"];
-const CACHE = "zw-doc-" + (DOC_ID || "local");
+const DOC = "https://docs.google.com/document/d/" + DOC_ID;
+const CACHE = "zw-doc-" + DOC_ID;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 
@@ -256,28 +257,26 @@ async function get(url, ms) {
 }
 
 (async () => {
-    let shown = "", backup = {};
+    let shown = null, before = {};
     const show = (text) => {
         const d = parse(text);
         if (!SECTIONS.some((s) => d[s] && d[s].length)) throw new Error("No Events, Publications or Lectures heading found");
-        // A section missing from the doc falls back to content.md
-        for (const s of SECTIONS) if (!d[s] || !d[s].length) d[s] = backup[s];
+        // A section missing from the doc keeps its last version
+        for (const s of SECTIONS) if (!d[s] || !d[s].length) d[s] = before[s];
         if (text !== shown) { render(d); fetchPictures(d); }
         shown = text;
+        before = d;
     };
-    const keep = (text) => { try { localStorage.setItem(CACHE, text); } catch {} };
-    // The last version seen is shown at once, so that pages never open empty; news is filled in below
-    let cached = null;
-    try { cached = localStorage.getItem(CACHE); if (cached) show(cached); } catch { cached = null; }
-    const local = get("content.md", 15000).then((t) => { backup = parse(t); return t; });
-    const live = DOC_ID ? get(`https://docs.google.com/document/d/${DOC_ID}/export?format=md`, 12000) : null;
-    if (live) live.catch(() => {});
-    try { const t = await local; show((DOC_ID && cached) || t); if (!DOC_ID) keep(t); } catch (e) { console.warn(e); }
-    if (live) try {
-        const t = await live;
-        show(t);
-        keep(t);
-    } catch (e) { console.warn("Google Doc not used:", e.message); }
+    // The last version seen is shown at once, so that pages do not open empty; news is filled in below
+    try { const cached = localStorage.getItem(CACHE); if (cached) show(cached); } catch {}
+    try {
+        const text = await get(DOC + "/export?format=md", 12000);
+        show(text);
+        if (SECTIONS.every((s) => (parse(text)[s] || []).length)) try { localStorage.setItem(CACHE, text); } catch {}
+    } catch (e) {
+        console.warn("Google Doc not read:", e.message);
+        if (shown === null) $("main").insertAdjacentHTML("beforeend", `<p>The lists could not be loaded. You can also read them <a href="${DOC}/preview">in this document</a>.</p>`);
+    }
     if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 })();
 
