@@ -1,0 +1,141 @@
+/* Redaction (redaction.us, SIL Open Font License): a serif in steps of increasing degradation */
+@font-face { font-family: "Redaction"; src: url(fonts/redaction.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url(fonts/redaction-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url(fonts/redaction-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Redaction 10"; src: url(fonts/redaction-10-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Redaction 20"; src: url(fonts/redaction-20-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Redaction 35"; src: url(fonts/redaction-35-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Redaction 50"; src: url(fonts/redaction-50-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Redaction 70"; src: url(fonts/redaction-70-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Redaction 100"; src: url(fonts/redaction-100-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+/* Schibsted Grotesk (SIL Open Font License): everything that is not a heading */
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+
+:root {
+    --paper: #f8f9f5;
+    --mid: #cfdbcd;
+    --ink: #252826;
+    --soft: #666866;
+    --accent: #ffb59a;
+    --panel: linear-gradient(#b3a6de, #e6a2c4 30%, #ffa58c 58%, #ffc46b 82%, #ffe08a);
+    --marker: var(--panel) fixed;
+    --green: #0b4a2f;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.4 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+::selection { background: var(--accent); }
+
+/* Text links: a marker line that fills on hover. It shows the gradient of the panel, fixed to the window, so that
+   each link has the color next to it. A layer in the color of the page covers the upper part of the marker. */
+.entry p a, .home main p a {
+    background: linear-gradient(var(--paper), var(--paper)) 0 0 / 100% calc(100% - .28em) no-repeat, var(--marker);
+    transition: background-size .18s ease-out;
+}
+.entry p a:hover, .home main p a:hover { background-size: 100% 0, auto; }
+
+/* Every page: a panel with a sunset gradient on the left, which stays put, and an off-white page on the right */
+body { display: grid; grid-template-columns: clamp(18rem, 25vw, 23rem) minmax(0, 1fr); min-height: 100vh; font-size: .85rem; }
+main { padding: 2rem clamp(1.8rem, 4vw, 4rem); max-width: 68rem; }
+.panel { background: var(--panel); padding: 2rem clamp(1.45rem, 2vw, 1.8rem); display: flex; flex-direction: column; gap: 1.3rem; position: sticky; top: 0; height: 100vh; min-height: 34rem; }
+.panel nav { display: flex; flex-wrap: wrap; gap: .2rem clamp(.75rem, 1.2vw, 1.1rem); }
+.panel nav a:hover, .panel .links a:hover, .bio a:hover, .panel a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.name { font-family: "Redaction", Georgia, serif; font-weight: 700; font-size: 2.15rem; line-height: 1; white-space: nowrap; }
+.r10 { font-family: "Redaction 10"; } .r20 { font-family: "Redaction 20"; } .r35 { font-family: "Redaction 35"; }
+.r50 { font-family: "Redaction 50"; } .r70 { font-family: "Redaction 70"; } .r100 { font-family: "Redaction 100"; }
+.panel nav { font-size: 1rem; }
+.home .bio p + p { margin-top: .7em; }
+.panel .index { flex-direction: column; align-items: flex-start; gap: .3rem; }
+.index span { display: inline-block; padding-left: .3em; font-size: .8em; }
+/* The portrait sits at the bottom of the panel and shrinks before anything gets cut off */
+.panel .portrait { margin-top: auto; width: 100%; height: auto; min-height: 0; flex: 0 1 auto; object-fit: contain; object-position: 0 100%; }
+.links { display: flex; flex-flow: row wrap; gap: 0 1.1rem; }
+
+h1, h2 { font-weight: 700; line-height: 1.1; }
+.where { color: var(--soft); }
+h2 { font-family: "Redaction 50", "Redaction", serif; font-size: 1.6rem; margin: -.1em 0 .35em; text-wrap: balance; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Home */
+.home main { display: grid; gap: 3.4rem; align-content: start; }
+.home p + p { margin-top: .6em; }
+.home p { text-wrap: pretty; }
+.home img { width: 100%; height: auto; }
+.feature { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.8rem; align-items: start; }
+.feature img { aspect-ratio: 1000 / 1294; object-fit: cover; object-position: top; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-top: .8rem; }
+
+/* Events: dates below the pictures, titles below the texts */
+.dates h2 { margin-left: 10.3rem; }
+.events li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.8rem; padding: .3em 0; border-top: 1px solid var(--mid); }
+.events li:last-child { border-bottom: 1px solid var(--mid); }
+.events .where { margin-left: .5em; }
+
+.lists section + section { margin-top: 1.5rem; }
+.lists section { scroll-margin-top: 2rem; }
+
+/* Publications and lectures: entries flow down two columns, so pictures never open gaps between rows */
+.list { columns: 2 19rem; column-gap: 1.8rem; border-top: 1px solid var(--mid); padding-top: .8rem; }
+.entry { display: flex; gap: .9rem; align-items: flex-start; break-inside: avoid; padding-bottom: .85rem; line-height: 1.35; }
+.when.again { color: transparent; user-select: none; }
+.entry p { flex: 1; min-width: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.entry .where { display: block; }
+.when { flex: 0 0 2.5rem; font-variant-numeric: tabular-nums; }
+.cover { display: none; }
+.covers .cover { display: block; flex: 0 0 4.1rem; }
+.covers .entry { padding-bottom: 1.1rem; }
+.cover img { margin-top: .2rem; }
+.cover img, .video img { width: 100%; height: auto; }
+/* All covers have the same size; logos are shown whole on a white card */
+.cover img { aspect-ratio: 5 / 7; object-fit: cover; }
+.cover img[src*="/logo-"] { object-fit: contain; background: #fff; padding: .4rem; }
+/* Squarish covers would lose part of their title: shown whole, on their own background color */
+.cover img:is([src$="cover-dahj.png"], [src$="cover-media-environment.jpg"], [src$="cover-sasha-waltz.jpg"]) { object-fit: contain; background: #000; }
+.cover img[src$="cover-dahj.png"] { background: #fff; }
+.cover img[src$="logo-facct.jpg"] { background: #cdb84b; padding: 0; }
+.video { flex: 0 0 5.3rem; position: relative; margin-top: .15rem; min-height: 1.6rem; }
+.video img { aspect-ratio: 16 / 9; object-fit: cover; }
+.video::after { content: ""; position: absolute; left: 0; bottom: 0; width: 1.5rem; height: 1.5rem; background: var(--marker); }
+.video::before { content: ""; position: absolute; z-index: 1; left: .52rem; bottom: .4rem; border-left: .6rem solid var(--ink); border-block: .35rem solid transparent; }
+.video:hover::after { background: #fff; }
+
+/* The portrait is the same size on every page. It shrinks to a minimum, then the panel scrolls (see site.js) */
+@media (min-width: 721px) {
+    .panel { height: auto; min-height: 100vh; align-self: start; }
+    .panel .portrait { flex: none; height: clamp(11rem, calc(100vh - 47.7rem), 18.1rem); object-position: 50% 100%; }
+    .links { justify-content: center; }
+}
+@media (max-width: 1240px) { .panel nav { font-size: inherit; } }
+@media (max-width: 1080px) {
+    .cols { grid-template-columns: 1fr; gap: .6rem; }
+    /* With everything in one column, lines separate the sections */
+    .home main { gap: 1.8rem; }
+    .home main > * + * { border-top: 1px solid var(--mid); padding-top: 1.8rem; }
+    .events .where { display: block; margin: 0; }
+}
+@media (max-width: 720px) {
+    .dates h2 { margin-left: 0; }
+    body { display: block; font-size: .9rem; }
+    main { padding: 1.4rem 1.1rem; }
+    .panel { position: static; height: auto; min-height: 0; padding: 1.1rem; gap: .9rem; }
+    .panel nav { font-size: 1rem; }
+    .panel .portrait { display: none; }
+    .panel .index { flex-flow: row wrap; gap: .2rem 1.1rem; }
+    .feature { display: flow-root; }
+    .feature h2 { font-size: 1.4rem; }
+    .book > img, .conference > a { float: left; width: 6.5rem; margin: .25rem 1rem .4rem 0; }
+    .cols { display: block; }
+    .cols > div + div { margin-top: .6em; }
+    .events li { grid-template-columns: 1fr; gap: 0; }
+}
+/* Phones have no panel at the side, and iOS cannot fix a background to the window: one color instead */
+@media (max-width: 720px) { :root { --marker: linear-gradient(var(--accent), var(--accent)); } }
+@supports (-webkit-touch-callout: none) { :root { --marker: linear-gradient(var(--accent), var(--accent)); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
